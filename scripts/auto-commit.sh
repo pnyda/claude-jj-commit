@@ -56,8 +56,8 @@ case "$EVENT" in
     fi
     ;;
   TaskCompleted)
-    SUBJECT=$(echo "$INPUT" | jq -r '.subject // .name // .task_name // empty')
-    DESCRIPTION=$(echo "$INPUT" | jq -r '.description // empty')
+    SUBJECT=$(echo "$INPUT" | jq -r '.task_subject // empty')
+    DESCRIPTION=$(echo "$INPUT" | jq -r '.task_description // empty')
 
     if [ -n "$SUBJECT" ] && [ -n "$DESCRIPTION" ] && [ "$DESCRIPTION" != "null" ]; then
       MSG="${SUBJECT}
