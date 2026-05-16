@@ -75,7 +75,7 @@ ${DESCRIPTION}"
 esac
 
 # ── Sanitise paths ────────────────────────────────────────────────────────
-MSG=$(echo "$MSG" | awk -v root="$REPO_ROOT" '{gsub(root "/", "./"); gsub(root, "."); print}')
+MSG=$(echo "$MSG" | awk -v root="$REPO_ROOT" '{gsub(root, "."); print}')
 
 # ── Commit ───────────────────────────────────────────────────────────────
 if [ "$VCS" = "jj" ]; then
