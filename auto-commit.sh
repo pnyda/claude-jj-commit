@@ -74,6 +74,9 @@ ${DESCRIPTION}"
     ;;
 esac
 
+# ── Sanitise paths ────────────────────────────────────────────────────────
+MSG=$(echo "$MSG" | sed -e "s|${REPO_ROOT}/|./|g" -e "s|${REPO_ROOT}|.|g")
+
 # ── Commit ───────────────────────────────────────────────────────────────
 if [ "$VCS" = "jj" ]; then
   (cd "$REPO_ROOT" && jj commit -m "$MSG" 2>/dev/null) || true
